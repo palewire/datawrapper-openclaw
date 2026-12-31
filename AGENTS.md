@@ -14,7 +14,8 @@ changing anything.
   In testing, assistants often skipped the guide and said a chart was right
   without looking at it.
   The exact line of code in it matters. A looser wording was often ignored, so
-  test any change on a real assistant.
+  test any change on a real assistant. OpenClaw supports this for its `openclaw`,
+  `codex` and `agentsapi` runtimes, but not for `claude-cli`.
 - `test/plugin.test.js` checks the settings.
 - `assets/icon.png` is the listing's icon.
 

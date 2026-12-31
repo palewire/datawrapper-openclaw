@@ -62,6 +62,8 @@ New charts are private drafts. The guide tells the assistant to publish only whe
 
 The plugin adds its reminder to the results of two Datawrapper tools, the ones that create and edit charts. It asks for no other access, and it can't read your conversations.
 
+OpenClaw can't add the reminder when it runs Claude through the Claude command-line program. In testing, an assistant set up that way looked at its charts without being reminded.
+
 ## What it can't do
 
 Datawrapper's server can't save image or PDF files, search for old charts, sort charts into folders, or copy or delete a chart. You can do all of that at [app.datawrapper.de](https://app.datawrapper.de).
