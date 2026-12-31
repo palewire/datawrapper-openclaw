@@ -16,6 +16,9 @@ The tools come from Datawrapper's own server, called `datawrapper` here, so thei
 2. Call `get_visualization_type_schema` for the type before you write any settings. Names differ from one type to the next, so don't guess.
 3. Call `create_visualization`. The result is a private draft.
 4. Call `inspect_visualization_image` and look at the picture. Then look again with a width of 360, the size of a phone. Check the labels, the order and the numbers against the data, and fix what is wrong with `edit_visualization`.
+5. If a call fails, fix the call and try again. Don't stop at a half-finished chart.
+
+The picture comes back as an image, not text. If you call the tools from a script, pass it on as an image so you can see it. If you couldn't see it, don't say that you checked the chart.
 
 ## Getting the data right
 
@@ -42,8 +45,10 @@ They can't save an image or PDF file, find old charts, sort charts into folders,
 
 ## Reporting back
 
-- Give the link to edit the chart. If you can attach a picture to your reply, attach the one you checked.
-- `show_visualization` opens an interactive preview that many chat apps can't display. Never count on it alone.
+- Always give the link to edit the chart. Use the `editorUrl` that the tools return.
+- If you can attach an image to your reply, attach the picture from `inspect_visualization_image`. If you can't, say so and point to the link.
+- Never write a web address for the picture. A draft doesn't have one, so the link would be broken.
+- `show_visualization` opens an interactive preview that many chat apps can't display. Don't tell the user that they can see it.
 - Charts are saved in the user's active Datawrapper workspace. If they use more than one team, ask them to check that the chart landed in the right one.
 - An error means it was not done. Say so, and never report it as a success.
 - If the tools are missing or ask for a sign-in, tell the user to open the Datawrapper plugin's page in OpenClaw's settings and choose **Accounts**, then **Sign in**. Never ask for a password or an API token in the chat.

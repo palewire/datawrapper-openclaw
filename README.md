@@ -34,6 +34,16 @@ openclaw mcp login datawrapper --callback-url '<address>'
 
 Everyone who can talk to your assistant will use the account you sign in with.
 
+## Let your assistant see the guide
+
+If your OpenClaw settings list the skills your assistant may use, in `agents.defaults.skills` or for one agent, add `datawrapper-mcp` to that list. Without it, the tools work but the assistant never sees the guide. To check, run:
+
+```bash
+openclaw skills info datawrapper-mcp
+```
+
+It should say **Visible to model: yes**.
+
 ## Try it
 
 - "Make a bar chart in Datawrapper from the numbers I paste next."
