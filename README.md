@@ -44,6 +44,12 @@ openclaw skills info datawrapper-mcp
 
 It should say **Visible to model: yes**.
 
+An assistant with many skills may see only their names, so it can miss the guide or try to open a chart link in a web browser. If that happens, add this line to the `AGENTS.md` file in your assistant's workspace:
+
+```text
+For Datawrapper charts, maps, tables and any app.datawrapper.de link, read the datawrapper-mcp skill, then use its datawrapper__ tools, never the browser.
+```
+
 ## Try it
 
 - "Make a bar chart in Datawrapper from the numbers I paste next."
