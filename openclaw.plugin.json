@@ -1,47 +1,43 @@
 {
-  "id": "example-plugin",
-  "name": "Example Plugin",
-  "description": "A template plugin with one read-only tool. Replace this text.",
-  "version": "0.1.0",
-  "configSchema": {
-    "type": "object",
-    "properties": {
-      "apiKey": {
-        "type": "string",
-        "description": "API key. Prefer the EXAMPLE_API_KEY environment variable."
-      }
-    },
-    "additionalProperties": false
-  },
+  "id": "datawrapper-mcp",
+  "name": "Datawrapper",
+  "description": "Make and edit Datawrapper charts, maps and tables in your own account.",
+  "version": "1.0.0",
   "activation": {
-    "onStartup": false
+    "onStartup": true
   },
-  "contracts": {
-    "tools": [
-      "example_lookup"
-    ]
-  },
+  "categories": [
+    "data-analytics"
+  ],
+  "recommendedPrompts": [
+    "Make a bar chart in Datawrapper from the numbers I paste next.",
+    "Make a Datawrapper map of these places.",
+    "Change the title and colors of the Datawrapper chart I link to next."
+  ],
   "skills": [
     "./skills"
   ],
-  "categories": [
-    "research"
-  ],
-  "recommendedPrompts": [
-    "Look up item abc123 and tell me what it is.",
-    "Check an item by ID, and say if the lookup failed.",
-    "Use the example tool to fetch one item."
-  ],
-  "uiHints": {
-    "apiKey": {
-      "label": "API key",
-      "help": "Prefer the EXAMPLE_API_KEY environment variable.",
-      "sensitive": true
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "mcpServers": {
+    "datawrapper": {
+      "url": "https://mcp.datawrapper.de/mcp",
+      "transport": "streamable-http",
+      "auth": "oauth",
+      "oauth": {
+        "scope": "openid offline_access"
+      },
+      "description": "Datawrapper's own tools. Turn on this plugin, then sign in to Datawrapper."
     }
   },
-  "toolMetadata": {
-    "example_lookup": {
-      "replaySafe": true
-    }
+  "contracts": {
+    "agentToolResultMiddleware": [
+      "openclaw",
+      "codex",
+      "agentsapi"
+    ]
   }
 }

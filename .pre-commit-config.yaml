@@ -43,7 +43,6 @@ repos:
         exclude: >
           (?x)^(
             package-lock.json|
-            src/.*\.test\.ts|
             \.github/workflows/.*\.yaml
           )$
 
@@ -61,18 +60,3 @@ repos:
     hooks:
       - id: zizmor
         args: [--offline]
-
-  - repo: local
-    hooks:
-      - id: oxlint
-        name: oxlint
-        entry: npx --no-install oxlint --deny-warnings src
-        language: system
-        types: [ts]
-        pass_filenames: false
-      - id: oxfmt
-        name: oxfmt
-        entry: npx --no-install oxfmt --check src
-        language: system
-        types: [ts]
-        pass_filenames: false

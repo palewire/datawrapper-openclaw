@@ -14,10 +14,8 @@ npm run check
 ## Make a change
 
 1. Branch from `main`.
-2. Change `src/` and its tests. Tests use fake responses and never touch the
-   network.
-3. If you changed a tool's name or parameters, run `npm run plugin:build` and
-   commit the regenerated `openclaw.plugin.json`.
+2. Make the change. If it affects the settings, update `test/plugin.test.js`.
+3. If you changed the server entry, try it in OpenClaw. `AGENTS.md` says how.
 4. Run `npm run check`.
 5. Add a line under `Unreleased` in `CHANGELOG.md` for any change a user would
    notice.
@@ -25,6 +23,6 @@ npm run check
 
 ## Ground rules
 
-- The plugin stays read-only and keeps its dependencies minimal.
-- A failed request is an error, never an empty result.
+- The plugin stays small: settings, a guide and one reminder, with no runtime
+  dependencies.
 - Be kind. See the [code of conduct](CODE_OF_CONDUCT.md).

@@ -4,3 +4,11 @@ rules:
       # The release calls this repository's own CI workflow by relative path,
       # which GitHub supports everywhere. The suggested "$/" form is newer.
       - release.yaml
+  unpinned-uses:
+    config:
+      policies:
+        # Our own two shared actions follow the main branch, as they do in every
+        # palewire repository. Everything else is pinned to a commit.
+        "palewire/python-open-source-template/.github/actions/copilot-reviewed": any
+        "palewire/python-open-source-template/.github/actions/dependabot-automerge": any
+        "*": hash-pin
