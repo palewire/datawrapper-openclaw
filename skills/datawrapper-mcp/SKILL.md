@@ -1,6 +1,6 @@
 ---
 name: datawrapper-mcp
-description: Make, change, check and publish Datawrapper charts, maps and tables. Use when someone wants a chart, map or table made or changed in their Datawrapper account.
+description: Read this before calling any datawrapper__ tool, even for a small edit. It says how to see the chart picture, which is easy to miss, and what to ask before publishing. Covers making, changing, checking and publishing Datawrapper charts, maps and tables.
 license: MIT
 metadata:
   { "openclaw": { "emoji": "📊", "requires": { "config": ["plugins.entries.datawrapper-mcp.enabled"] } } }
