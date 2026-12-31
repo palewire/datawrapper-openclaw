@@ -4,3 +4,9 @@ rules:
       # The release calls this repository's own CI workflow by relative path,
       # which GitHub supports everywhere. The suggested "$/" form is newer.
       - release.yaml
+  unpinned-uses:
+    config:
+      policies:
+        # These are our own shared actions, so they follow the main branch.
+        "palewire/*": any
+        "*": hash-pin

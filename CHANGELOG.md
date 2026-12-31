@@ -4,25 +4,24 @@ All notable changes are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project follows
 [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.0]
 
-### Added
-
-- `scripts/rename.sh --no-key` swaps in a keyless client with a retry and tests for the default network and timer, and removes the credentials code and the key from the manifest.
-- A setup guide section on the edits the rename script cannot do, installing and testing from ClawHub, and what the `provenance-invalid` label means.
-
-### Fixed
-
-- `scripts/rename.sh` no longer writes invalid class names when the name starts with a digit. Found porting `101domain-mcp`.
+The plugin now connects to Datawrapper's own server for AI assistants. Earlier
+versions ran [datawrapper-mcp](https://github.com/palewire/datawrapper-mcp), a
+Python program that is now retired.
 
 ### Changed
 
-- The setup steps now run `npm run format` after renaming, because longer names change line wrapping.
+- You sign in to Datawrapper instead of saving an API token. Everyone who updates
+  has to sign in once.
+- You no longer need `uv` or Python.
+- The tools are Datawrapper's own and have new names. For example,
+  `create_chart` is now `create_visualization`.
+- The guide for the assistant is rewritten for the new tools.
+- The plugin needs OpenClaw 2026.12.18 or later.
 
-## [0.1.0]
+### Removed
 
-First release.
-
-### Added
-
-- `example_lookup`: a read-only example tool. Replace this entry.
+- Saving images and PDFs, searching for charts, using folders, and copying or
+  deleting charts. Datawrapper's server doesn't offer these.
+- Reading data from a file on the computer where OpenClaw runs.

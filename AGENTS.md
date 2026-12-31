@@ -1,47 +1,54 @@
 # AGENTS.md
 
-This repository is one OpenClaw plugin, `@palewire/example-plugin`, with the
-skill it bundles. Read this file before changing anything.
+This repository is one OpenClaw plugin, `datawrapper-mcp`, with the skill it
+bundles. It connects OpenClaw to Datawrapper's own server. Read this file before
+changing anything.
 
 ## Layout
 
-- `src/example-client.ts` holds the API logic: a `ExampleClient` class. It
-  takes an injectable `fetch`, so tests never touch the network.
-- `src/credentials.ts` works out which key a call uses.
-- `src/index.ts` is wiring only: it declares the tools and calls the client.
-- `src/*.test.ts` are the tests (`vitest`).
-- `skills/example-plugin/SKILL.md` is the bundled skill. It is text only and is
-  shown to an agent only when the plugin is enabled.
-- `openclaw.plugin.json` is **generated** by `openclaw plugins build`. The fields
-  `skills`, `categories`, `recommendedPrompts`, `toolMetadata` and `uiHints` are
-  kept by hand and survive a rebuild. Do not edit the rest. Run
-  `npm run plugin:build` and commit the result.
-- `assets/icon.png` is the listing thumbnail: a square PNG, 512×512 recommended. Do not invent a logo for a brand. Use the owner's own mark.
-- `scripts/pack-clawpack.sh` builds the archive that is published. Both CI and the
-  release use it.
+- `openclaw.plugin.json` is the plugin. Its `mcpServers` entry points to
+  Datawrapper's server and asks for a sign-in. It is written by hand.
+- `skills/datawrapper-mcp/SKILL.md` is the guide the assistant reads. It is text
+  only and is shown only when the plugin is enabled.
+- `index.js` does nothing. It is there because the ClawHub listing is registered
+  as a code plugin.
+- `test/plugin.test.js` checks the settings.
+- `assets/icon.png` is the listing's icon.
 
 ## Rules
 
-- Everything is read-only: `GET` requests only. The tools must never change
-  anything in the service or write files.
-- The API key goes in a header only. It must never appear in a URL,
-  an error message, a log line, a test fixture or a document. Tests use made-up
-  keys.
-- Keep runtime dependencies to `typebox`. Adding one needs a reason.
-- A failed request must throw. It must never return an empty result.
-- Keep this repository free of any employer or customer names. Use
-  `example.com` in examples and tests.
-- Write plain language in the skill and the docs. Add a doc comment to every
-  exported function and say what it throws.
-- Tests use fake responses only. No test may touch the network or an account.
+- Keep the package name and plugin id `datawrapper-mcp`. ClawHub refuses a new
+  version if the id or the kind of plugin changes.
+- Keep the server name `datawrapper`. It is the start of every tool's name.
+- Don't copy Datawrapper's own instructions into the skill. Its server already
+  sends them. The skill is for judgment: checking the work, asking first and
+  being honest about limits.
+- Before you name a tool in the skill, check that Datawrapper's server has it.
+- Never add an API token, a header or a command to the server entry. People sign
+  in instead.
+- Keep it free of runtime dependencies. Adding code or a tool needs a reason.
+- Keep this repository free of any employer or customer names.
+- Write plain language in the skill and the docs.
+- Tests never touch the network or an account.
 
 ## Commands
 
 - `npm ci --ignore-scripts` installs the locked tools.
-- `npm run check` runs lint, format check, manifest validation, tests and the
-  coverage floor. Run it before opening a pull request.
-- `npm run format` formats the source.
-- `npm run plugin:build` rebuilds the manifest after changing a tool.
+- `npm run check` validates the plugin and runs the tests. Run it before opening
+  a pull request.
+
+## Trying it in OpenClaw
+
+Tests can't show that signing in works. After changing the server entry, install
+the folder in an OpenClaw you can break, then start a sign-in:
+
+```sh
+openclaw plugins install . --force --accept-capabilities
+openclaw mcp login datawrapper
+```
+
+It should print a link to `mcp.datawrapper.de`. A person approves it, never an
+agent.
 
 ## Workflows and releasing
 
@@ -49,5 +56,7 @@ skill it bundles. Read this file before changing anything.
   commit. Review the diff before moving a pin.
 - Publishing needs the `CLAWHUB_TOKEN` repository secret. Do not create, read,
   print or rotate it. A person does that. See `RELEASING.md`.
-- `plugins build` never lowers the version floors. Set `openclaw.compat.pluginApi`, `openclaw.build.openclawVersion` and `install.minHostVersion` to the version you tested, and pin the `openclaw` dev dependency to it.
+- Set `openclaw.compat.pluginApi` and `openclaw.install.minHostVersion` to the
+  oldest OpenClaw version you tested, and `openclaw.build.openclawVersion` to the
+  version of the `openclaw` dev dependency.
 - Never push a version tag or publish without explicit human approval.
