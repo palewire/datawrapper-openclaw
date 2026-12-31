@@ -4,7 +4,7 @@
 
 An [OpenClaw](https://openclaw.ai) plugin that lets your assistant make and edit [Datawrapper](https://www.datawrapper.de) charts, maps and tables in your own account.
 
-It connects OpenClaw to [Datawrapper's own server for AI assistants](https://www.datawrapper.de/docs/connecting-datawrapper-to-ai-assistants), and adds a short guide that tells the assistant to check its work and to ask before it makes anything public. Datawrapper runs the tools, so new ones appear without an update to this plugin.
+It connects OpenClaw to [Datawrapper's own server for AI assistants](https://www.datawrapper.de/docs/connecting-datawrapper-to-ai-assistants), and adds two things: a short guide that tells the assistant to ask before it makes anything public, and a reminder to look at each chart after changing it. Datawrapper runs the tools, so new ones appear without an update to this plugin.
 
 This plugin is unofficial and is not affiliated with Datawrapper.
 
@@ -52,6 +52,10 @@ It should say **Visible to model: yes**.
 
 New charts are private drafts. The guide tells the assistant to publish only when you ask. To block publishing completely, add `datawrapper__publish_visualization` to `tools.deny` in your OpenClaw settings file.
 
+## What it can see
+
+The plugin adds its reminder to the results of two Datawrapper tools, the ones that create and edit charts. It asks for no other access, and it can't read your conversations.
+
 ## What it can't do
 
 Datawrapper's server can't save image or PDF files, search for old charts, sort charts into folders, or copy or delete a chart. You can do all of that at [app.datawrapper.de](https://app.datawrapper.de).
@@ -72,7 +76,7 @@ npm ci --ignore-scripts
 npm run check
 ```
 
-The plugin has no code of its own. See [AGENTS.md](AGENTS.md) for how it fits together and [RELEASING.md](RELEASING.md) for how a release works.
+The plugin is mostly settings. See [AGENTS.md](AGENTS.md) for how it fits together and [RELEASING.md](RELEASING.md) for how a release works.
 
 ## License
 

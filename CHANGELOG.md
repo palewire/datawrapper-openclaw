@@ -10,6 +10,11 @@ The plugin now connects to Datawrapper's own server for AI assistants. Earlier
 versions ran [datawrapper-mcp](https://github.com/palewire/datawrapper-mcp), a
 Python program that is now retired.
 
+### Added
+
+- A reminder to look at the picture each time the assistant makes or changes a
+  chart.
+
 ### Changed
 
 - You sign in to Datawrapper instead of saving an API token. Everyone who updates

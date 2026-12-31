@@ -1,6 +1,6 @@
 ---
 name: datawrapper-mcp
-description: Read this before calling any datawrapper__ tool, even for a small edit. It says how to see the chart picture, which is easy to miss, and what to ask before publishing. Covers making, changing, checking and publishing Datawrapper charts, maps and tables.
+description: Read this for any Datawrapper chart, map or table, and for any app.datawrapper.de link, even for a small edit. Use the datawrapper__ tools, not a web browser. It says how to see the chart picture, which is easy to miss, and what to ask before publishing.
 license: MIT
 metadata:
   { "openclaw": { "emoji": "📊", "requires": { "config": ["plugins.entries.datawrapper-mcp.enabled"] } } }

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import entry from "../index.js";
+import entry, { reminder, remindToLook } from "../index.js";
 
 const readJson = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const manifest = readJson("../openclaw.plugin.json");
@@ -33,4 +33,34 @@ test("the guide is tied to this plugin and its server", () => {
   assert.match(skill, /^name: datawrapper-mcp$/m);
   assert.match(skill, /plugins\.entries\.datawrapper-mcp\.enabled/);
   assert.match(skill, /`datawrapper__`/);
+});
+
+const chartResult = { content: [{ type: "text", text: '{"visualizationId":"abcde"}' }] };
+
+test("adds the reminder after a chart is made or changed", () => {
+  const { result } = remindToLook({ result: chartResult });
+  assert.deepEqual(result.content, [
+    ...chartResult.content,
+    { type: "text", text: reminder("abcde") },
+  ]);
+  assert.match(reminder("abcde"), /visualizationId: "abcde"/);
+});
+
+test("leaves failed calls and results without a chart alone", () => {
+  assert.equal(remindToLook({ isError: true, result: chartResult }), undefined);
+  assert.equal(remindToLook({ result: { content: [{ type: "text", text: "Sign in" }] } }), undefined);
+  assert.equal(remindToLook({ result: {} }), undefined);
+});
+
+test("sees only the results of the two tools that change a chart", () => {
+  const calls = [];
+  // Any other request to OpenClaw, such as reading conversations, fails here.
+  entry.register({ registerAgentToolResultMiddleware: (...args) => calls.push(args) });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0][0], remindToLook);
+  assert.deepEqual(calls[0][1].matcher, [
+    "datawrapper__create_visualization",
+    "datawrapper__edit_visualization",
+  ]);
+  assert.deepEqual(calls[0][1].runtimes, manifest.contracts.agentToolResultMiddleware);
 });

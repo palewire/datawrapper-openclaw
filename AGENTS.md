@@ -10,8 +10,11 @@ changing anything.
   Datawrapper's server and asks for a sign-in. It is written by hand.
 - `skills/datawrapper-mcp/SKILL.md` is the guide the assistant reads. It is text
   only and is shown only when the plugin is enabled.
-- `index.js` does nothing. It is there because the ClawHub listing is registered
-  as a code plugin.
+- `index.js` adds a reminder to the results of the two tools that change a chart.
+  In testing, assistants often skipped the guide and said a chart was right
+  without looking at it.
+  The exact line of code in it matters. A looser wording was often ignored, so
+  test any change on a real assistant.
 - `test/plugin.test.js` checks the settings.
 - `assets/icon.png` is the listing's icon.
 
@@ -26,6 +29,8 @@ changing anything.
 - Before you name a tool in the skill, check that Datawrapper's server has it.
 - Never add an API token, a header or a command to the server entry. People sign
   in instead.
+- Never ask for access to conversations. OpenClaw requires it for adding to the
+  assistant's instructions, so the reminder goes on tool results instead.
 - Keep it free of runtime dependencies. Adding code or a tool needs a reason.
 - Keep this repository free of any employer or customer names.
 - Write plain language in the skill and the docs.

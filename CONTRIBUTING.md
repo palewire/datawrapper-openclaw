@@ -23,5 +23,6 @@ npm run check
 
 ## Ground rules
 
-- The plugin stays small: settings and a guide, with no runtime dependencies.
+- The plugin stays small: settings, a guide and one reminder, with no runtime
+  dependencies.
 - Be kind. See the [code of conduct](CODE_OF_CONDUCT.md).

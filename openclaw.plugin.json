@@ -4,7 +4,7 @@
   "description": "Make and edit Datawrapper charts, maps and tables in your own account.",
   "version": "1.0.0",
   "activation": {
-    "onStartup": false
+    "onStartup": true
   },
   "categories": [
     "data-analytics"
@@ -32,5 +32,12 @@
       },
       "description": "Datawrapper's own tools. Turn on this plugin, then sign in to Datawrapper."
     }
+  },
+  "contracts": {
+    "agentToolResultMiddleware": [
+      "openclaw",
+      "codex",
+      "agentsapi"
+    ]
   }
 }
