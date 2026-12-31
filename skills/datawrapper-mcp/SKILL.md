@@ -18,7 +18,18 @@ The tools come from Datawrapper's own server, called `datawrapper` here, so thei
 4. Call `inspect_visualization_image` and look at the picture. Then look again with a width of 360, the size of a phone. Check the labels, the order and the numbers against the data, and fix what is wrong with `edit_visualization`.
 5. If a call fails, fix the call and try again. Don't stop at a half-finished chart.
 
-The picture comes back as an image, not text. If you call the tools from a script, pass it on as an image so you can see it. If you couldn't see it, don't say that you checked the chart.
+### Make sure you can see the picture
+
+Saved settings don't prove that the chart looks right, so always judge by the picture.
+
+If you call the tools from a script, `inspect_visualization_image` can return the picture as one long string, with no `content` list. Pass that string on to see it:
+
+```js
+const picture = await tools.datawrapper__inspect_visualization_image({ visualizationId: "abcde" });
+image(picture);
+```
+
+Don't print the string as text. If you still can't see the picture, tell the user that you changed the settings but haven't seen the result.
 
 ## Getting the data right
 
